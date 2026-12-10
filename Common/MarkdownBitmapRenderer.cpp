@@ -625,8 +625,11 @@ double CMarkdownBitmapRenderer::DrawParagraph()
 	{
 		DrawLine = m_paragraph.DrawLine(pGraphics, dLeft, dRight, dY);
 		fLineHeight = ComputeLineHeightInches(*CurrentFont);
-		fParagraphSpacing = fLineHeight * 0.60;
-
+		fParagraphSpacing = fLineHeight/* * 0.60*/;
+		if (false == InParagraph)
+		{
+			fParagraphSpacing *= 0.60;
+		}
 		YInches += fParagraphSpacing;
 		dY = YInches;
 
